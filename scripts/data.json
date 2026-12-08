@@ -1,8 +1,8 @@
 {
-  "merged_recent": 2,
-  "contributions": 2299,
-  "commits": 1066,
-  "merged_prs": 94,
+  "merged_recent": 3,
+  "contributions": 1991,
+  "commits": 1067,
+  "merged_prs": 95,
   "issues": 161,
   "merged_by_repo": [
     [
@@ -18,12 +18,12 @@
       11
     ],
     [
-      "multica",
+      "cc-switch",
       9
     ],
     [
-      "cc-switch",
-      8
+      "multica",
+      9
     ],
     [
       "orca",
@@ -47,7 +47,7 @@
   "repositories": 9,
   "stars": 23,
   "contributed_to": 11,
-  "followers": 31,
+  "followers": 32,
   "languages": [
     [
       "TypeScript",
@@ -81,19 +81,19 @@
   "upstream_languages": [
     [
       "Go",
-      59.7
+      59.3
     ],
     [
       "TypeScript",
-      30.2
+      30.0
+    ],
+    [
+      "Rust",
+      4.4
     ],
     [
       "JavaScript",
       4.3
-    ],
-    [
-      "Rust",
-      3.8
     ],
     [
       "Other",
