@@ -1,8 +1,8 @@
 {
-  "merged_recent": 3,
-  "contributions": 1995,
-  "commits": 1070,
-  "merged_prs": 95,
+  "merged_recent": 5,
+  "contributions": 1998,
+  "commits": 1073,
+  "merged_prs": 97,
   "issues": 161,
   "merged_by_repo": [
     [
@@ -19,7 +19,7 @@
     ],
     [
       "cc-switch",
-      9
+      11
     ],
     [
       "multica",
@@ -37,7 +37,7 @@
   "patches_by_repo": [
     [
       "magpie",
-      313
+      314
     ],
     [
       "orca",
@@ -81,15 +81,15 @@
   "upstream_languages": [
     [
       "Go",
-      59.3
+      58.8
     ],
     [
       "TypeScript",
-      30.0
+      30.1
     ],
     [
       "Rust",
-      4.4
+      4.9
     ],
     [
       "JavaScript",
@@ -97,7 +97,7 @@
     ],
     [
       "Other",
-      2.0
+      1.9
     ]
   ]
 }
