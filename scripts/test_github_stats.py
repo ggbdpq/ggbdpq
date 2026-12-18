@@ -110,6 +110,13 @@ assert stats_total([], "ggbdpq") == 0
 # patch 总数取多次间隔读取的最大值:stats 接口在 push 后会吐出互相矛盾的缓存快照
 # (magpie 实测 84 -> 86 -> 84 -> 87),聚合只增不减,最大值即 Insights 稳定后的数字
 import github_stats as gs
+from unittest.mock import patch
+
+# Magpie 的第 201 笔可达提交也要计入语言占比。
+with patch.object(gs, "_get_commits", return_value=[{"sha": str(i)} for i in range(201)]), \
+     patch.object(gs, "_api_get", return_value={"files": [{"filename": "a.go", "additions": 1}]}):
+    assert gs.authored_commit_mix("", "ggbdpq", "yetone/magpie") == {"Go": 201}
+
 
 
 def _with_activity(seq):

@@ -175,12 +175,12 @@ def _api_get(token, username, url):
         return json.load(response)
 
 
-def authored_commit_mix(token, username, repo, max_commits=200):
+def authored_commit_mix(token, username, repo):
     """Language mix of this user's authored commits on the default branch. The
     commit detail API caps `files` at 300, so a huge commit is counted partially."""
     commits = _get_commits(token, username, repo, f"author={username}")
     mix = Counter()
-    for commit in commits[:max_commits]:
+    for commit in commits:
         try:
             detail = _api_get(token, username,
                               f"https://api.github.com/repos/{repo}/commits/{commit['sha']}")

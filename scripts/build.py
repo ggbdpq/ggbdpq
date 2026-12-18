@@ -20,7 +20,8 @@ def carry_over_patches(fresh, prev):
     fresh_map = dict(fresh.get("patches_by_repo", []))
     for name, count in (prev or {}).get("patches_by_repo", []):
         fresh_map.setdefault(name, count)
-    fresh["patches_by_repo"] = sorted(fresh_map.items(), key=lambda kv: (-kv[1], kv[0]))
+    fresh["patches_by_repo"] = [[name, count] for name, count in
+                                sorted(fresh_map.items(), key=lambda kv: (-kv[1], kv[0]))]
     return fresh
 
 
