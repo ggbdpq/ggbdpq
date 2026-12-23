@@ -1,9 +1,9 @@
 {
-  "merged_recent": 8,
-  "contributions": 2129,
-  "commits": 1112,
+  "merged_recent": 20,
+  "contributions": 2383,
+  "commits": 1124,
   "merged_prs": 100,
-  "issues": 170,
+  "issues": 193,
   "merged_by_repo": [
     [
       "magpie",
@@ -37,7 +37,7 @@
   "patches_by_repo": [
     [
       "magpie",
-      319
+      321
     ],
     [
       "orca",
@@ -81,7 +81,7 @@
   "upstream_languages": [
     [
       "Go",
-      59.3
+      57.9
     ],
     [
       "TypeScript",
@@ -89,11 +89,11 @@
     ],
     [
       "Rust",
-      4.9
+      6.0
     ],
     [
       "JavaScript",
-      4.3
+      4.6
     ],
     [
       "Other",
