@@ -1,7 +1,7 @@
 {
-  "merged_recent": 20,
-  "contributions": 2383,
-  "commits": 1124,
+  "merged_recent": 30,
+  "contributions": 2482,
+  "commits": 1142,
   "merged_prs": 100,
   "issues": 193,
   "merged_by_repo": [
@@ -37,7 +37,7 @@
   "patches_by_repo": [
     [
       "magpie",
-      321
+      327
     ],
     [
       "orca",
@@ -45,7 +45,7 @@
     ]
   ],
   "repositories": 9,
-  "stars": 22,
+  "stars": 23,
   "contributed_to": 11,
   "followers": 34,
   "languages": [
@@ -81,23 +81,23 @@
   "upstream_languages": [
     [
       "Go",
-      57.9
+      56.1
     ],
     [
       "TypeScript",
-      29.6
+      30.3
     ],
     [
       "Rust",
-      6.0
+      6.7
     ],
     [
       "JavaScript",
-      4.6
+      5.1
     ],
     [
       "Other",
-      1.9
+      1.8
     ]
   ]
 }
