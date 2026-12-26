@@ -9,10 +9,11 @@ from datetime import date, timedelta
 
 USERNAME = "ggbdpq"
 
-QUERY = """query($login: String!) { user(login: $login) {
+QUERY = """query($login: String!, $after: String) { user(login: $login) {
   followers { totalCount }
-  pullRequests(states: MERGED, first: 100) {
+  pullRequests(states: MERGED, first: 100, after: $after) {
     totalCount
+    pageInfo { hasNextPage endCursor }
     nodes {
       repository {
         nameWithOwner
@@ -117,7 +118,7 @@ def count_coauthored(commits, username, pr_numbers=(), pr_shas=()):
 def search_pr_total(token, username, extra=""):
     """Merged-PR total from the search index. The index lags fresh merges but its
     old rows never vanish, unlike GraphQL replica snapshots — an independent floor."""
-    query = urllib.parse.quote(f"is:pr is:merged author:{username} {extra}".strip())
+    query = urllib.parse.quote(f"is:pr is:merged is:public author:{username} {extra}".strip())
     request = urllib.request.Request(
         f"https://api.github.com/search/issues?q={query}",
         headers={"Authorization": f"Bearer {token}", "User-Agent": f"{username}-profile"},
@@ -333,13 +334,22 @@ def fetch_user(token, username, reads=3, gap=15):
     keep the payload of the read with the largest max(len(nodes), totalCount)."""
     best, best_n, prev = None, 0, None
     for i in range(reads):
-        request = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=json.dumps({"query": QUERY, "variables": {"login": username}}).encode(),
-            headers={"Authorization": f"Bearer {token}", "User-Agent": f"{username}-profile"},
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            user = json.load(response)["data"]["user"]
+        variables = {"login": username}
+        nodes = []
+        while True:
+            request = urllib.request.Request(
+                "https://api.github.com/graphql",
+                data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+                headers={"Authorization": f"Bearer {token}", "User-Agent": f"{username}-profile"},
+            )
+            with urllib.request.urlopen(request, timeout=30) as response:
+                user = json.load(response)["data"]["user"]
+            page = user["pullRequests"]
+            nodes.extend(page["nodes"])
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            variables["after"] = page["pageInfo"]["endCursor"]
+        user["pullRequests"]["nodes"] = nodes
         n = max(len(user["pullRequests"]["nodes"]), user["pullRequests"]["totalCount"])
         if n > best_n:
             best, best_n = user, n
@@ -364,7 +374,8 @@ def fetch_data(token, username=USERNAME):
 
     calendar = user["contributionsCollection"]
     repo_counts = Counter(node["repository"]["nameWithOwner"]
-                          for node in user["pullRequests"]["nodes"] if node["repository"])
+                          for node in user["pullRequests"]["nodes"]
+                          if node["repository"] and not node["repository"]["isPrivate"])
     patch_counts = fetch_patches(token, username,
                                  [name for name in repo_counts if name not in EXCLUDE_REPOS])
     patches_by_repo = sorted(((name.split("/")[-1], count) for name, count in patch_counts.items() if count),
@@ -378,11 +389,7 @@ def fetch_data(token, username=USERNAME):
         "merged_recent": merged_recent,
         "contributions": calendar["contributionCalendar"]["totalContributions"],
         "commits": calendar["totalCommitContributions"],
-        # 只数公开仓:CI 的 bot 令牌天然看不见私有仓,本人令牌能看见,不过滤则两边视角
-        # 会轮流改写这个数字(nice-21day 转私有后实测 86/87 来回)。first:100 一页在可见的
-        # 量级下用不满,超了再补分页
-        "merged_prs": sum(1 for node in user["pullRequests"]["nodes"]
-                          if not node["repository"]["isPrivate"]),
+        "merged_prs": sum(repo_counts.values()),
         "issues": user["issues"]["totalCount"],
         "merged_by_repo": merged_rows(repo_counts, patch_counts),
         "patches_by_repo": patches_by_repo,

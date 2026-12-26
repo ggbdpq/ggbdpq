@@ -111,6 +111,20 @@ assert stats_total([], "ggbdpq") == 0
 # (magpie 实测 84 -> 86 -> 84 -> 87),聚合只增不减,最大值即 Insights 稳定后的数字
 import github_stats as gs
 from unittest.mock import patch
+from io import BytesIO
+import json
+
+
+def _page(count, cursor):
+    prs = {"totalCount": 101, "nodes": [{}] * count,
+           "pageInfo": {"hasNextPage": bool(cursor), "endCursor": cursor}}
+    return BytesIO(json.dumps({"data": {"user": {"pullRequests": prs}}}).encode())
+
+
+with patch.object(gs.urllib.request, "urlopen", side_effect=[_page(100, "next"), _page(1, None)]) as get:
+    user, _ = gs.fetch_user("", "ggbdpq", reads=1)
+    assert len(user["pullRequests"]["nodes"]) == 101
+    assert json.loads(get.call_args.args[0].data)["variables"]["after"] == "next"
 
 # Magpie 的第 201 笔可达提交也要计入语言占比。
 with patch.object(gs, "_get_commits", return_value=[{"sha": str(i)} for i in range(201)]), \
