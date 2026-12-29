@@ -1,7 +1,7 @@
 {
   "merged_recent": 49,
-  "contributions": 3058,
-  "commits": 1210,
+  "contributions": 3059,
+  "commits": 1211,
   "merged_prs": 143,
   "issues": 209,
   "merged_by_repo": [
@@ -14,10 +14,6 @@
       91
     ],
     [
-      "orca",
-      10
-    ],
-    [
       "cherry-studio",
       11
     ],
@@ -28,6 +24,10 @@
     [
       "multica",
       11
+    ],
+    [
+      "orca",
+      10
     ],
     [
       "CLIProxyAPI",
