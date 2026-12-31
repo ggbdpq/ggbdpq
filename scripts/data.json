@@ -1,8 +1,8 @@
 {
-  "merged_recent": 66,
-  "contributions": 3189,
-  "commits": 1240,
-  "merged_prs": 160,
+  "merged_recent": 67,
+  "contributions": 3196,
+  "commits": 1244,
+  "merged_prs": 161,
   "issues": 226,
   "merged_by_repo": [
     [
@@ -27,7 +27,7 @@
     ],
     [
       "orca",
-      10
+      11
     ],
     [
       "CLIProxyAPI",
@@ -37,7 +37,7 @@
   "patches_by_repo": [
     [
       "magpie",
-      340
+      341
     ],
     [
       "orca",
@@ -81,11 +81,11 @@
   "upstream_languages": [
     [
       "Go",
-      54.7
+      54.6
     ],
     [
       "TypeScript",
-      31.0
+      31.2
     ],
     [
       "Rust",
@@ -93,7 +93,7 @@
     ],
     [
       "JavaScript",
-      5.4
+      5.3
     ],
     [
       "Other",
