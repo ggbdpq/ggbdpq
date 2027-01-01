@@ -1,9 +1,9 @@
 {
-  "merged_recent": 67,
-  "contributions": 3196,
-  "commits": 1244,
-  "merged_prs": 161,
-  "issues": 226,
+  "merged_recent": 79,
+  "contributions": 3332,
+  "commits": 1270,
+  "merged_prs": 173,
+  "issues": 238,
   "merged_by_repo": [
     [
       "magpie",
@@ -11,7 +11,15 @@
     ],
     [
       "maka",
-      108
+      118
+    ],
+    [
+      "multica",
+      12
+    ],
+    [
+      "orca",
+      12
     ],
     [
       "cherry-studio",
@@ -19,14 +27,6 @@
     ],
     [
       "cc-switch",
-      11
-    ],
-    [
-      "multica",
-      11
-    ],
-    [
-      "orca",
       11
     ],
     [
@@ -51,27 +51,27 @@
   "languages": [
     [
       "TypeScript",
-      27.4
+      27.2
     ],
     [
       "C#",
-      16.9
+      16.8
     ],
     [
       "Python",
-      16.2
+      16.5
     ],
     [
       "Rust",
-      16.1
+      16.3
     ],
     [
       "Go",
-      10.8
+      10.7
     ],
     [
       "JavaScript",
-      9.5
+      9.4
     ],
     [
       "Other",
@@ -81,23 +81,23 @@
   "upstream_languages": [
     [
       "Go",
-      54.6
+      54.0
     ],
     [
       "TypeScript",
-      31.2
+      31.0
     ],
     [
       "Rust",
-      7.1
+      7.4
     ],
     [
       "JavaScript",
-      5.3
+      5.8
     ],
     [
       "Other",
-      1.9
+      1.8
     ]
   ]
 }
